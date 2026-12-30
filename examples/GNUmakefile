@@ -25,6 +25,10 @@ ifeq ($(OS),Windows_NT)
     EXT=.sh
   endif
 endif
+# With .ONESHELL, only the last line of a recipe would be checked for errors.
+ifneq ($(CMDSHELL),cmd)
+.SHELLFLAGS=-ec
+endif
 ifndef ADMB_HOME
     ADMB_HOME=../../..
 endif
@@ -377,6 +381,8 @@ ifeq ($(CMDSHELL),cmd)
 else
 	cd admb-re/weights && $(ADMB_HOME)/admb$(EXT) $(OPTIONS) $@ && $(PROG) ./$@ $(ADMB_RUN_ARGS)
 endif
+# Built in the same directory, with the same temporary file names.
+binomial_w2: | binomial
 binomial_w2:
 ifeq ($(CMDSHELL),cmd)
 	pushd admb-re\\weights && $(ADMB_HOME)\\admb $(OPTIONS) $@ && $(PROG) $@ $(ADMB_RUN_ARGS) && popd

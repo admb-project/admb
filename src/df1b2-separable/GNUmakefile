@@ -17,7 +17,7 @@ else
 bins: $(DIST)/bin/tpl2rem
 $(DIST)/bin/tpl2rem: ../../build/tpl2rem/tpl2rem.c
 endif
-	$(CC) $(CFLAGS) -o $@ $<
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
 ifeq ($(CMDSHELL),cmd)
 ..\..\build\tpl2rem\tpl2rem.c: ..\..\build\tpl2rem\lex.yy.c

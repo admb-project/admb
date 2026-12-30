@@ -21,7 +21,7 @@ endif
 ifeq ("$(CC)","cc")
 	$(CC) -o $@ $<
 else
-	$(CC) $(CFLAGS) -Wno-format -o $@ $<
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $<
 endif
 
 ifeq ($(CMDSHELL),cmd)

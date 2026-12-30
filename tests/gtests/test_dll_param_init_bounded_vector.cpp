@@ -25,11 +25,14 @@ TEST_F(test_dll_param_init_bounded_vector, allocate)
   values[2] = 2;
   values[3] = 3;
   gradient_structure gs;
-  dll_param_init_bounded_vector v;
-  v.allocate(values, 1, 4, 0, 0, 5, "v");
-  ASSERT_EQ(1, v.indexmin());
-  ASSERT_EQ(4, v.indexmax());
-  ASSERT_EQ(5, v.get_phase_start());
+  {
+    // The destructor of v writes to values, so it must run before delete [].
+    dll_param_init_bounded_vector v;
+    v.allocate(values, 1, 4, 0, 0, 5, "v");
+    ASSERT_EQ(1, v.indexmin());
+    ASSERT_EQ(4, v.indexmax());
+    ASSERT_EQ(5, v.get_phase_start());
+  }
 
   delete [] values;
   values = nullptr;

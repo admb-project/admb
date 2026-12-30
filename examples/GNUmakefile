@@ -377,6 +377,8 @@ ifeq ($(CMDSHELL),cmd)
 else
 	cd admb-re/weights && $(ADMB_HOME)/admb$(EXT) $(OPTIONS) $@ && $(PROG) ./$@ $(ADMB_RUN_ARGS)
 endif
+# Built in the same directory, with the same temporary file names.
+binomial_w2: | binomial
 binomial_w2:
 ifeq ($(CMDSHELL),cmd)
 	pushd admb-re\\weights && $(ADMB_HOME)\\admb $(OPTIONS) $@ && $(PROG) $@ $(ADMB_RUN_ARGS) && popd

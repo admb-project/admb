@@ -25,6 +25,10 @@ ifeq ($(OS),Windows_NT)
     EXT=.sh
   endif
 endif
+# With .ONESHELL, only the last line of a recipe would be checked for errors.
+ifneq ($(CMDSHELL),cmd)
+.SHELLFLAGS=-ec
+endif
 ifndef ADMB_HOME
     ADMB_HOME=../../..
 endif

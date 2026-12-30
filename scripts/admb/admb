@@ -231,6 +231,19 @@ if [ "$CXX" == "icpc" ]; then
   DUMPVERSION="`icpc -dumpversion | cut -f1 -d. `"
   CXXVERSION="$OS_NAME-$CXX$DUMPVERSION"
 fi
+# If there are no libraries named after this compiler and version, use the
+# ones that are installed.
+if ! ls "$ADMB_HOME"/lib/libadmb*"$CXXVERSION"*.a &> /dev/null; then
+  for lib in "$ADMB_HOME"/lib/libadmb-contrib-*.a; do
+    case "$lib" in
+      *-shared.a|*-debug.a) ;;
+      *) if [ -f "$lib" ]; then
+           lib="${lib##*/libadmb-contrib}"
+           CXXVERSION="${lib%.a}"
+         fi ;;
+    esac
+  done
+fi
 if [ -f "$ADMB_HOME/bin/admb-cfg-$CXX_VERSION.sh" ]; then
   source "$ADMB_HOME/bin/admb-cfg-$CXX_VERSION.sh"
   CXXFLAGS="$CXXFLAGS $ADMB_CFG_CXXFLAGS"
